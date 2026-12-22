@@ -12,6 +12,21 @@ GORA_HGC = "53117f43.0bea4fc1.53117f44.cd5b3814"
 GORA_UT = "eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9"
 OVERSEAS_HUB_URL = "https://a.r10.to/h5wlL0"
 
+# Rakuten 計測ID (max 20 per account, registered at affiliate.rakuten.co.jp/user/sites):
+# orders in the 注文明細 report are listed by this ID, so we can see which page sold.
+# Every other page uses GORA_MID_DEFAULT. Keys are ids without the _en/_ko/_ja suffix.
+GORA_MID_DEFAULT = "cdetc"
+GORA_MID_BY_PAGE = {
+    "single-golfer-booking": "cdsingle",
+    "pgm_golf_resort_okinawa": "cdpgmoki",
+    "yokohama_country_club": "cdyokohama",
+    "miki_golf_club": "cdmiki",
+    "hirono_golf_club": "cdhirono",
+    "booking-tips-japan": "cdtips",
+    "golden_valley_golf_club": "cdgolden",
+    "women-friendly-golf": "cdwomen",
+}
+
 COUNTRY_ISO = {
     "jp": "JP",
     "us": "US",
@@ -339,10 +354,14 @@ THUMBNAILS = (
 )
 
 
-def gora_affiliate_wrap(destination_url: str) -> str:
+def gora_measurement_id(page_id: str) -> str:
+    return GORA_MID_BY_PAGE.get((page_id or "").strip(), GORA_MID_DEFAULT)
+
+
+def gora_affiliate_wrap(destination_url: str, page_id: str = "") -> str:
     pc = quote(destination_url, safe="")
     return (
-        f"https://hb.afl.rakuten.co.jp/hgc/{GORA_HGC}/"
+        f"https://hb.afl.rakuten.co.jp/hgc/{GORA_HGC}/_RT{gora_measurement_id(page_id)}"
         f"?pc={pc}&link_type=text&ut={GORA_UT}"
     )
 
@@ -369,14 +388,14 @@ def overseas_booking_dest(*, gora_cid: str = "", slug: str = "") -> str:
         cid = str(row.get("gora_cid") or "")
     course_url = overseas_course_url(cid)
     if course_url:
-        return gora_affiliate_wrap(course_url)
+        return gora_affiliate_wrap(course_url, slug)
     return OVERSEAS_HUB_URL
 
 
-def japan_booking_dest(gora_cid: str) -> str:
+def japan_booking_dest(gora_cid: str, page_id: str = "") -> str:
     cal = japan_course_calendar_url(gora_cid)
     if cal:
-        return gora_affiliate_wrap(cal)
+        return gora_affiliate_wrap(cal, page_id)
     return ""
 
 

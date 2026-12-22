@@ -461,3 +461,26 @@ def test_overseas_ja_page_and_booking(client):
     dest = unquote(parse_qs(urlparse(loc).query).get("pc", [""])[0])
     assert "c_id/520472" in dest
 
+
+
+@pytest.mark.parametrize(
+    "booking_id, mid",
+    [
+        ("single-golfer-booking_ko", "cdsingle"),
+        ("pgm_golf_resort_okinawa_en", "cdpgmoki"),
+        ("yokohama_country_club_en", "cdyokohama"),
+        ("miki_golf_club_ja", "cdmiki"),
+        ("hirono_golf_club_en", "cdhirono"),
+        ("booking-tips-japan_en", "cdtips"),
+        ("golden_valley_golf_club_ja", "cdgolden"),
+        ("women-friendly-golf_en", "cdwomen"),
+        ("ocean_castle_golf_ko", "cdetc"),
+        ("not_a_real_course_en", "cdetc"),
+    ],
+)
+def test_booking_redirect_carries_measurement_id(client, booking_id, mid):
+    from urllib.parse import parse_qs, urlparse
+
+    loc = client.get(f"/booking/{booking_id}").headers.get("Location", "")
+    assert urlparse(loc).path.endswith(f"/_RT{mid}"), loc
+    assert "gora.golf.rakuten.co.jp" in parse_qs(urlparse(loc).query)["pc"][0]
