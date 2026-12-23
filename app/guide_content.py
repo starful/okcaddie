@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import os
 import re
 
@@ -68,10 +69,12 @@ def build_guide_list_item(filename: str) -> dict | None:
             "title": title,
             "summary": short_summary(clean_summary(summary, title, detected_lang), 200),
             "published": str(item.get("date", "2026-04-12")),
-            "image": GUIDE_IMAGES[abs(hash(base_id) * 97) % len(GUIDE_IMAGES)],
+            "image": guide_image_url(base_id),
         }
     )
 
 
 def guide_image_url(base_id: str) -> str:
-    return GUIDE_IMAGES[abs(hash(base_id) * 97) % len(GUIDE_IMAGES)]
+    # hash() is salted per process, so it would pick a new photo after every restart.
+    digest = hashlib.md5(base_id.encode("utf-8")).hexdigest()
+    return GUIDE_IMAGES[int(digest, 16) % len(GUIDE_IMAGES)]
