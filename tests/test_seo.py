@@ -466,21 +466,21 @@ def test_overseas_ja_page_and_booking(client):
 @pytest.mark.parametrize(
     "booking_id, mid",
     [
-        ("single-golfer-booking_ko", "cdsingle"),
-        ("pgm_golf_resort_okinawa_en", "cdpgmoki"),
-        ("yokohama_country_club_en", "cdyokohama"),
-        ("miki_golf_club_ja", "cdmiki"),
-        ("hirono_golf_club_en", "cdhirono"),
-        ("booking-tips-japan_en", "cdtips"),
-        ("golden_valley_golf_club_ja", "cdgolden"),
-        ("women-friendly-golf_en", "cdwomen"),
-        ("ocean_castle_golf_ko", "cdetc"),
-        ("not_a_real_course_en", "cdetc"),
+        ("single-golfer-booking_ko", "170751"),
+        ("pgm_golf_resort_okinawa_en", "170752"),
+        ("yokohama_country_club_en", "170753"),
+        ("miki_golf_club_ja", "170754"),
+        ("hirono_golf_club_en", "170755"),
+        ("booking-tips-japan_en", "170756"),
+        ("golden_valley_golf_club_ja", "170757"),
+        ("women-friendly-golf_en", "170758"),
+        ("ocean_castle_golf_ko", "170759"),
+        ("not_a_real_course_en", "170759"),
     ],
 )
 def test_booking_redirect_carries_measurement_id(client, booking_id, mid):
     from urllib.parse import parse_qs, urlparse
 
     loc = client.get(f"/booking/{booking_id}").headers.get("Location", "")
-    assert urlparse(loc).path.endswith(f"/_RT{mid}"), loc
+    assert urlparse(loc).path.endswith(f"/_RTLink{mid}"), loc
     assert "gora.golf.rakuten.co.jp" in parse_qs(urlparse(loc).query)["pc"][0]

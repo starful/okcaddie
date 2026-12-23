@@ -14,17 +14,18 @@ OVERSEAS_HUB_URL = "https://a.r10.to/h5wlL0"
 
 # Rakuten 計測ID (max 20 per account, registered at affiliate.rakuten.co.jp/user/sites):
 # orders in the 注文明細 report are listed by this ID, so we can see which page sold.
+# Links carry Rakuten's number for the ID (/_RTLink<number>), not its name.
 # Every other page uses GORA_MID_DEFAULT. Keys are ids without the _en/_ko/_ja suffix.
-GORA_MID_DEFAULT = "cdetc"
+GORA_MID_DEFAULT = "170759"  # cdetc
 GORA_MID_BY_PAGE = {
-    "single-golfer-booking": "cdsingle",
-    "pgm_golf_resort_okinawa": "cdpgmoki",
-    "yokohama_country_club": "cdyokohama",
-    "miki_golf_club": "cdmiki",
-    "hirono_golf_club": "cdhirono",
-    "booking-tips-japan": "cdtips",
-    "golden_valley_golf_club": "cdgolden",
-    "women-friendly-golf": "cdwomen",
+    "single-golfer-booking": "170751",  # cdsingle
+    "pgm_golf_resort_okinawa": "170752",  # cdpgmoki
+    "yokohama_country_club": "170753",  # cdyokohama
+    "miki_golf_club": "170754",  # cdmiki
+    "hirono_golf_club": "170755",  # cdhirono
+    "booking-tips-japan": "170756",  # cdtips
+    "golden_valley_golf_club": "170757",  # cdgolden
+    "women-friendly-golf": "170758",  # cdwomen
 }
 
 COUNTRY_ISO = {
@@ -361,7 +362,7 @@ def gora_measurement_id(page_id: str) -> str:
 def gora_affiliate_wrap(destination_url: str, page_id: str = "") -> str:
     pc = quote(destination_url, safe="")
     return (
-        f"https://hb.afl.rakuten.co.jp/hgc/{GORA_HGC}/_RT{gora_measurement_id(page_id)}"
+        f"https://hb.afl.rakuten.co.jp/hgc/{GORA_HGC}/_RTLink{gora_measurement_id(page_id)}"
         f"?pc={pc}&link_type=text&ut={GORA_UT}"
     )
 
