@@ -30,6 +30,7 @@ try:
     from ..gora_overseas import (
         COUNTRY_ISO,
         is_overseas_slug,
+        gora_affiliate_wrap,
         japan_booking_dest,
         overseas_booking_dest,
     )
@@ -77,6 +78,7 @@ except ImportError:
     from gora_overseas import (
         COUNTRY_ISO,
         is_overseas_slug,
+        gora_affiliate_wrap,
         japan_booking_dest,
         overseas_booking_dest,
     )
@@ -646,7 +648,7 @@ def booking_redirect(course_id):
         )
 
     if gora_cid:
-        dest = japan_booking_dest(gora_cid)
+        dest = japan_booking_dest(gora_cid, base_id)
         if dest:
             return _affiliate_redirect("gora_booking", dest)
 
@@ -673,11 +675,7 @@ def booking_redirect(course_id):
         rakuten_params.append(("area[]", area_code))
 
     target_url = "https://gora.golf.rakuten.co.jp/search/result/?" + urllib.parse.urlencode(rakuten_params)
-    final_url = (
-        "https://hb.afl.rakuten.co.jp/hgc/53117f43.0bea4fc1.53117f44.cd5b3814/?pc="
-        + urllib.parse.quote(target_url)
-        + "&link_type=text&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6InRleHQiLCJjb2wiOjF9"
-    )
+    final_url = gora_affiliate_wrap(target_url, base_id)
 
     return _affiliate_redirect("gora_search", final_url)
 
