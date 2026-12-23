@@ -92,7 +92,7 @@ def share_context(slug: str, title: str, lang: str, page_path: str, base_id: str
         "share_url": share_url,
         "share_url_x": share_url_x,
         "share_tweet": share_tweet,
-        "share_lang": lang,
+        "share_lang": "en" if lang == "ja" else lang,  # Japanese labels stay off until the freeze ends
         "og_page_url": og_page_url(page_path),
         "linkedin_inspector_url": linkedin_inspector_url(share_url),
     }
