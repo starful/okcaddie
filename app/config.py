@@ -9,6 +9,7 @@ GCS_ASSET_PREFIX = "okcaddie"
 GOOGLE_MAPS_JS_API_KEY = os.environ.get("GOOGLE_MAPS_JS_API_KEY", "").strip()
 SUPPORTED_LANGS = frozenset({"en", "ko", "ja"})
 FAMILY_SITE_ID = "okcaddie"
+AGODA_SITE_CID = "1976036"  # Agoda Partners ID of this site
 
 FEATURED_COURSE_BASE_IDS = (
     "pgm_golf_resort_okinawa",
