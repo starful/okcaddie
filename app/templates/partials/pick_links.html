@@ -1,0 +1,35 @@
+{# Partner buttons — click URL + pixel, no remote images #}
+{% if show_pick_links and pick_links %}
+<aside class="pick-links affiliate-box affiliate-box--picks"
+       role="complementary"
+       aria-label="{{ '제휴 광고' if (active_lang or current_lang) == 'ko' else 'Affiliate ads' }}">
+    {% if pick_links_title %}
+    <p class="affiliate-box__title">{{ pick_links_title }}</p>
+    {% endif %}
+    <div class="pick-links__grid">
+        {% for banner in pick_links %}
+        <div class="pick-links__item pick-links__item--{{ banner.id }}">
+            <a class="pick-links__link"
+               href="{{ banner.click_url }}"
+               target="_blank"
+               rel="nofollow sponsored noopener noreferrer"
+               title="{{ banner.label }}{% if banner.desc %} — {{ banner.desc }}{% endif %}"
+               data-track="{{ 'affiliate_agoda' if banner.id == 'agoda' else 'affiliate_a8' }}"
+               data-track-label="{{ banner.id }}">
+                <span class="pick-links__label">{{ banner.label }}</span>
+                {% if banner.desc %}
+                <span class="pick-links__desc">{{ banner.desc }}</span>
+                {% endif %}
+            </a>
+            {% if banner.pixel_url %}
+            <img class="pick-pixel" src="{{ banner.pixel_url }}" width="1" height="1" alt="" aria-hidden="true">
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% if pick_links_note %}
+    <p class="affiliate-box__note">{{ pick_links_note }}</p>
+    {% endif %}
+</aside>
+{% include 'partials/data_track_clicks.html' %}
+{% endif %}

@@ -16,3 +16,6 @@ command.txt
 starful-*.json
 *service-account*.json
 *credentials*.json
+
+# Local visit log stays on this machine
+data/visitlog.sqlite3

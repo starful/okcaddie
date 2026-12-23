@@ -27,7 +27,7 @@ python script/validate_frontmatter.py
 python script/validate_hreflang.py
 ```
 
-Two tests fail on `main` as of 2026-12-23: `test_fixed_golf_etiquette_en_passes` and `test_course_ko_keeps_gora_and_one_partner_box`.
+One test is marked as a known failure: `test_fixed_golf_etiquette_en_passes`.
 
 ## Layout
 
@@ -35,14 +35,14 @@ Two tests fail on `main` as of 2026-12-23: `test_fixed_golf_etiquette_en_passes`
 app/
   __init__.py            app factory
   config.py              constants, featured courses, GORA search names
-  routes/                pages, courses, guides, assets, internal
+  routes/                pages, courses, guides, assets
   content/               <id>_en.md, <id>_ko.md, <id>_ja.md
   content/guides/        guide articles
   data_loader.py         loads the built JSON
   course_content.py  guide_content.py  view_helpers.py
   sitemap.py  hreflang_validate.py  frontmatter_validate.py
   gora_overseas.py       overseas courses from the GORA catalog
-  a8_affiliate.py  agoda_partners.py  amazon_affiliate.py
+  pick_links.py  agoda_partners.py  amazon_affiliate.py
   reactions.py           like button
   family_sites.py        links between the OK sites
   static/  templates/
@@ -111,7 +111,6 @@ Put local values in `.env`.
 | `GCP_PROJECT_ID` or `GOOGLE_CLOUD_PROJECT` | Project that holds the secret |
 | `AFFILIATE_OKCADDIE_ENABLED` | Affiliate boxes on or off |
 | `AGODA_PARTNERS_CID`, `AMAZON_JP_TAG` | Affiliate accounts |
-| `INTERNAL_DASHBOARD_TOKEN` | Opens `/internal/index-status` |
 | `STORE_BACKEND`, `FIRESTORE_COLLECTION`, `FIRESTORE_PROJECT` | Visit log storage (SQLite locally, Firestore in production) |
 | `VISITLOG_SECRET` or `SESSION_SECRET` | Signs visit-log requests |
 | `REACTIONS_COLLECTION` | Firestore collection for the like button |
@@ -126,7 +125,6 @@ Put local values in `.env`.
 | `write_gora_overseas.py` | Overseas course pages |
 | `fetch_images.py`, `optimize_images.py` | Photos |
 | `clean_duplicates.py`, `expand_short_courses.py` | Content repairs |
-| `gsc_reindex_pipeline.py` | Index check and sitemap resubmission |
 | `smoke_test.py` | Checks the live site |
 
 The writing scripts import `site_llm` from a shared folder next to the repository. It is not part of this repository, so a plain clone can run, build and test the site but cannot generate articles.
@@ -140,7 +138,7 @@ Merging to `main` does not deploy. A deploy uploads the local folder with Cloud 
 python script/smoke_test.py https://okcaddie.net
 ```
 
-The build makes the image and updates Cloud Run. It does not run the tests, so run them first. Secrets come from Secret Manager. `Dockerfile` and `cloudbuild.yaml` are kept out of this repository by `.gitignore`, so deploy from the maintainer's folder, on an up-to-date `main` with no unfinished files. Do not use `--with-git`: it adds every file in the folder.
+The build runs the tests first and stops if they fail. Then it makes the image and updates Cloud Run. Secrets come from Secret Manager. `Dockerfile` and `cloudbuild.yaml` are kept out of this repository by `.gitignore`, so deploy from the maintainer's folder, on an up-to-date `main` with no unfinished files. Do not use `--with-git`: it adds every file in the folder.
 
 ## After a deploy
 

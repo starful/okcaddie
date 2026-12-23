@@ -1,4 +1,4 @@
-"""Agoda Partners (CID) search links — replaces A8 Agoda click URLs.
+"""Agoda Partners (CID) search links.
 
 CID 1976036 = Agoda Partners site for okcaddie. Deep-link with city= when possible.
 

@@ -21,7 +21,7 @@ try:
     from ..ids import available_guide_langs, guide_href, resolve_guide_id, split_localized_id
     from ..paths import GUIDE_DIR
     from ..text_utils import clean_summary, humanize_title, short_summary, strip_llm_selfcheck
-    from ..a8_affiliate import a8_banners_context
+    from ..pick_links import pick_links_context
     from ..view_helpers import attach_seo_fields, course_cards, share_context
 except ImportError:
     from config import (
@@ -36,7 +36,7 @@ except ImportError:
     from ids import available_guide_langs, guide_href, resolve_guide_id, split_localized_id
     from paths import GUIDE_DIR
     from text_utils import clean_summary, humanize_title, short_summary, strip_llm_selfcheck
-    from a8_affiliate import a8_banners_context
+    from pick_links import pick_links_context
     from view_helpers import attach_seo_fields, course_cards, share_context
 
 guides_bp = Blueprint("guides", __name__)
@@ -122,6 +122,6 @@ def guide_detail(guide_ref):
         og_image_height=630,
         cross_site_links=cross_links_for(FAMILY_SITE_ID, post_data["lang"]),
         **inject_family_context(FAMILY_SITE_ID, post_data["lang"]),
-        **a8_banners_context(lang=post_data["lang"], guide_id=base_id),
+        **pick_links_context(lang=post_data["lang"], guide_id=base_id),
         **share_ctx,
     )
