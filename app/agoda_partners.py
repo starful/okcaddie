@@ -1,6 +1,6 @@
 """Agoda Partners (CID) search links.
 
-CID 1976036 = Agoda Partners site for okcaddie. Deep-link with city= when possible.
+The partner ID (CID) of each site is AGODA_SITE_CID in config.py. Deep-link with city= when possible.
 
 City IDs below are partner-confirmed (2026-09). If a hub is missing, ask
 for the Agoda city code rather than guessing.
@@ -13,7 +13,12 @@ import os
 from typing import Any
 from urllib.parse import urlencode
 
-AGODA_CID = os.getenv("AGODA_PARTNERS_CID", "1976036").strip() or "1976036"
+try:
+    from .config import AGODA_SITE_CID
+except ImportError:
+    from config import AGODA_SITE_CID
+
+AGODA_CID = os.getenv("AGODA_PARTNERS_CID", AGODA_SITE_CID).strip() or AGODA_SITE_CID
 
 # Partner-confirmed Agoda city IDs (hub coords for nearest-city matching).
 AGODA_CITIES: tuple[dict[str, Any], ...] = (

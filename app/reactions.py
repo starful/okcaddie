@@ -4,8 +4,13 @@ import firebase_admin
 from flask import Blueprint, jsonify, request
 from firebase_admin import credentials, firestore
 
+try:
+    from .config import FAMILY_SITE_ID
+except ImportError:
+    from config import FAMILY_SITE_ID
+
 reactions_bp = Blueprint("reactions", __name__)
-COLLECTION_NAME = os.getenv("REACTIONS_COLLECTION", "okcaddie")
+COLLECTION_NAME = os.getenv("REACTIONS_COLLECTION", FAMILY_SITE_ID)
 
 try:
     if not firebase_admin._apps:
