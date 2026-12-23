@@ -287,7 +287,7 @@
 
         {% include 'partials/cross_site_links.html' %}
 
-        {% with reaction_slug=post.id, reaction_lang=active_lang|default('en') %}
+        {% with reaction_slug=post.id, reaction_lang='ko' if active_lang|default('en') == 'ko' else 'en' %}
         {% include 'partials/reactions.html' %}
         {% endwith %}
 
