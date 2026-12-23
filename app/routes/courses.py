@@ -12,7 +12,7 @@ from flask import Blueprint, abort, jsonify, redirect, render_template, request
 
 try:
     from ..badges import enrich_item
-    from ..a8_affiliate import a8_banners_context, a8_dest_url
+    from ..pick_links import pick_links_context, pick_dest_url
     from ..config import (
         AREA_MAP,
         FAMILY_SITE_ID,
@@ -60,7 +60,7 @@ try:
     )
 except ImportError:
     from badges import enrich_item
-    from a8_affiliate import a8_banners_context, a8_dest_url
+    from pick_links import pick_links_context, pick_dest_url
     from config import (
         AREA_MAP,
         FAMILY_SITE_ID,
@@ -353,7 +353,7 @@ def course_detail(course_ref):
             address=post_data.get("address"),
         ),
         **inject_family_context(FAMILY_SITE_ID, post_data["lang"]),
-        **a8_banners_context(
+        **pick_links_context(
             lang=post_data["lang"],
             lat=post_data.get("lat"),
             lng=post_data.get("lng"),
@@ -573,7 +573,7 @@ def _noindex_redirect(url: str, code: int = 302):
 
 
 def _log_affiliate_outbound(banner_id: str, dest_url: str) -> None:
-    """Append to WORK_ROOT/data/affiliate_clicks.jsonl (read by okadmin)."""
+    """Append to WORK_ROOT/data/affiliate_clicks.jsonl (read by the admin tool)."""
     try:
         import json
         from pathlib import Path
@@ -683,7 +683,7 @@ def booking_redirect(course_id):
 @courses_bp.route("/go/<banner_id>")
 def affiliate_go(banner_id):
     """Crawlers must not follow affiliate click URLs; robots.txt disallows /go/."""
-    dest = a8_dest_url(
+    dest = pick_dest_url(
         banner_id,
         city=request.args.get("city"),
         lang=request.args.get("lang") or request.args.get("hl"),

@@ -95,7 +95,7 @@ def test_course_ko_keeps_gora_and_one_partner_box(client):
     assert r.status_code == 200
     html = r.get_data(as_text=True)
     assert "라쿠텐에서 골프 예약하기" in html
-    assert "a8-banners" in html
+    assert "pick-links" in html
     assert "Agoda — 골프장 주변 숙소" in html
     assert "agoda-early" not in html  # one affiliate block per page
     assert "라쿠텐 eSIM" in html

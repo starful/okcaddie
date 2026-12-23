@@ -71,7 +71,7 @@ def _enabled() -> bool:
     return raw.strip().lower() in ("1", "true", "yes", "on")
 
 
-def a8_dest_url(
+def pick_dest_url(
     banner_id: str,
     *,
     city: str | int | None = None,
@@ -151,7 +151,7 @@ def _copy(
     }
 
 
-def a8_banners_context(
+def pick_links_context(
     *,
     lang: str = "en",
     lat: float | None = None,
@@ -163,10 +163,8 @@ def a8_banners_context(
     """Banner context. ``guide_id``/``kind`` pick Amazon keywords (golf|beginner|foliage)."""
     if not _enabled():
         return {
-            "show_a8_banners": False,
-            "a8_banners": [],
-            "agoda_cta": None,
-            "show_agoda_cta": False,
+            "show_pick_links": False,
+            "pick_links": [],
         }
     code = (lang or "en").lower()
     kw = {"lang": lang, "lat": lat, "lng": lng, "country": country}
@@ -186,12 +184,9 @@ def a8_banners_context(
         "ja": "アフィリエイト広告 · 新しいタブで開きます",
         "en": "Affiliate ads · opens in new tab",
     }
-    agoda = next((b for b in banners if b.get("id") == "agoda"), None)
     return {
-        "show_a8_banners": True,
-        "a8_banners": banners,
-        "a8_banners_title": titles.get(code, titles["en"]),
-        "a8_banners_note": notes.get(code, notes["en"]),
-        "agoda_cta": agoda,
-        "show_agoda_cta": agoda is not None,
+        "show_pick_links": True,
+        "pick_links": banners,
+        "pick_links_title": titles.get(code, titles["en"]),
+        "pick_links_note": notes.get(code, notes["en"]),
     }

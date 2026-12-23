@@ -1,9 +1,9 @@
-from app.a8_affiliate import a8_banners_context
+from app.pick_links import pick_links_context
 from app.amazon_affiliate import AMAZON_GOLF_URL, amazon_kind, amazon_url
 
 
 def _amazon_url(ctx):
-    return next(b["click_url"] for b in ctx["a8_banners"] if b["id"] == "amazon_golf")
+    return next(b["click_url"] for b in ctx["pick_links"] if b["id"] == "amazon_golf")
 
 
 def test_amazon_kind_from_guide_id():
@@ -22,19 +22,19 @@ def test_amazon_urls_by_kind():
 
 
 def test_banners_context_picks_keywords_and_keeps_rakuten_esim():
-    assert _amazon_url(a8_banners_context(lang="en")) == AMAZON_GOLF_URL
+    assert _amazon_url(pick_links_context(lang="en")) == AMAZON_GOLF_URL
     assert "%E5%88%9D%E5%BF%83%E8%80%85" in _amazon_url(
-        a8_banners_context(lang="ja", guide_id="beginner-golf-japan")
+        pick_links_context(lang="ja", guide_id="beginner-golf-japan")
     )
-    ko = a8_banners_context(lang="ko", guide_id="autumn-leaves-golf")
-    ids = [b["id"] for b in ko["a8_banners"]]
+    ko = pick_links_context(lang="ko", guide_id="autumn-leaves-golf")
+    ids = [b["id"] for b in ko["pick_links"]]
     assert ids == ["agoda", "amazon_golf", "rakuten_esim"]
-    assert next(b for b in ko["a8_banners"] if b["id"] == "rakuten_esim")["click_url"] == "/go/rakuten_esim"
+    assert next(b for b in ko["pick_links"] if b["id"] == "rakuten_esim")["click_url"] == "/go/rakuten_esim"
 
 
 def test_enabled_env_fallback(monkeypatch):
     monkeypatch.delenv("AFFILIATE_OKCADDIE_ENABLED", raising=False)
     monkeypatch.setenv("A8_OKCADDIE_ENABLED", "0")
-    assert a8_banners_context(lang="en")["show_a8_banners"] is False
+    assert pick_links_context(lang="en")["show_pick_links"] is False
     monkeypatch.setenv("AFFILIATE_OKCADDIE_ENABLED", "1")
-    assert a8_banners_context(lang="en")["show_a8_banners"] is True
+    assert pick_links_context(lang="en")["show_pick_links"] is True
