@@ -1,1 +1,23 @@
 data/visitlog.sqlite3*
+
+# Secrets: never commit
+.env
+.env.*
+starful-*.json
+*service-account*.json
+*credentials*.json
+
+# Local files
+.DS_Store
+Icon?
+__pycache__/
+*.pyc
+.pytest_cache/
+.data/
+*.sqlite3
+*.sqlite3-*
+command.txt
+
+# Kept in the maintainer's folder, as in okramen
+Dockerfile
+cloudbuild.yaml

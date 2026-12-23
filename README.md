@@ -140,7 +140,7 @@ Merging to `main` does not deploy. A deploy uploads the local folder with Cloud 
 python script/smoke_test.py https://okcaddie.net
 ```
 
-The build makes the image and updates Cloud Run. It does not run the tests, so run them first. Secrets come from Secret Manager. `Dockerfile` and `cloudbuild.yaml` are not in this repository yet, so deploy from the maintainer's folder, on an up-to-date `main` with no unfinished files. Do not use `--with-git`: it adds every file in the folder.
+The build makes the image and updates Cloud Run. It does not run the tests, so run them first. Secrets come from Secret Manager. `Dockerfile` and `cloudbuild.yaml` are kept out of this repository by `.gitignore`, so deploy from the maintainer's folder, on an up-to-date `main` with no unfinished files. Do not use `--with-git`: it adds every file in the folder.
 
 ## After a deploy
 
