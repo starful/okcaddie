@@ -6,7 +6,7 @@ This README is the only development document for the site.
 
 ## Stack
 
-Flask, Jinja, vanilla JavaScript, Google Maps. No database for content: Markdown is compiled to JSON. Runs on Cloud Run with Python 3.10.
+Flask, Jinja, vanilla JavaScript, Google Maps. No database for content: Markdown is compiled to JSON. Runs on Cloud Run with Python 3.13. Package versions are pinned in `requirements.txt`; the list of packages is `requirements.in`.
 
 ## Run locally
 
