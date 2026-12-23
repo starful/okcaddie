@@ -1,4 +1,5 @@
 import os
+from datetime import datetime, timedelta, timezone
 
 import firebase_admin
 from flask import Blueprint, jsonify, request
@@ -10,6 +11,7 @@ except ImportError:
     from config import FAMILY_SITE_ID
 
 reactions_bp = Blueprint("reactions", __name__)
+KEEP_DAYS = 365  # the privacy policy promises this; a Firestore TTL policy on reactions.expire_at deletes the record
 COLLECTION_NAME = os.getenv("REACTIONS_COLLECTION", FAMILY_SITE_ID)
 
 try:
@@ -33,6 +35,10 @@ def get_client_ip():
     return request.remote_addr or "unknown_ip"
 
 
+def expire_at():
+    return datetime.now(timezone.utc) + timedelta(days=KEEP_DAYS)
+
+
 def sync_process_reaction(db_client, collection_name, slug, safe_ip, new_type):
     post_ref = db_client.collection(collection_name).document(slug)
     reaction_ref = post_ref.collection("reactions").document(safe_ip)
@@ -46,7 +52,7 @@ def sync_process_reaction(db_client, collection_name, slug, safe_ip, new_type):
             likes_inc = 1
         else:
             dislikes_inc = 1
-        batch.set(reaction_ref, {"type": new_type})
+        batch.set(reaction_ref, {"type": new_type, "expire_at": expire_at()})
         current_type = None
     else:
         current_type = reaction_doc.to_dict().get("type")
@@ -63,7 +69,7 @@ def sync_process_reaction(db_client, collection_name, slug, safe_ip, new_type):
             else:
                 likes_inc = -1
                 dislikes_inc = 1
-            batch.update(reaction_ref, {"type": new_type})
+            batch.update(reaction_ref, {"type": new_type, "expire_at": expire_at()})
 
     batch.set(
         post_ref,
