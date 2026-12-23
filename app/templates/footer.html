@@ -25,6 +25,7 @@
             <a href="{% if active_lang == 'ko' %}/about?lang=ko{% elif active_lang == 'ja' %}/about?lang=ja{% else %}/about{% endif %}">{% if active_lang == 'ko' %}소개{% elif active_lang == 'ja' %}について{% else %}About{% endif %}</a>
             <a href="{% if active_lang == 'ko' %}/contact?lang=ko{% elif active_lang == 'ja' %}/contact?lang=ja{% else %}/contact{% endif %}">{% if active_lang == 'ko' %}문의{% elif active_lang == 'ja' %}お問い合わせ{% else %}Contact{% endif %}</a>
             <a href="{% if active_lang == 'ko' %}/privacy?lang=ko{% elif active_lang == 'ja' %}/privacy?lang=ja{% else %}/privacy{% endif %}">{% if active_lang == 'ko' %}개인정보 처리방침{% elif active_lang == 'ja' %}プライバシー{% else %}Privacy Policy{% endif %}</a>
+            <a href="/terms{{ '?lang=ko' if active_lang == 'ko' }}">{% if active_lang == 'ko' %}이용약관{% elif active_lang == 'ja' %}利用規約{% else %}Terms{% endif %}</a>
         </nav>
 
         <p class="footer-copy">

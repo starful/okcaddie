@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="{{ 'ko' if (request.args.get('lang') or active_lang or 'en') == 'ko' else 'en' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Use — OKCaddie</title>
+    <meta name="description" content="Terms for using OKCaddie: how to treat the information, bookings, affiliate links, copyright and liability.">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://okcaddie.net/terms">
+    <link rel="alternate" hreflang="en" href="https://okcaddie.net/terms">
+    <link rel="alternate" hreflang="ko" href="https://okcaddie.net/terms?lang=ko">
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+               line-height: 1.7; background: #f9f9f9; color: #555; margin: 0; padding: 40px 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: #fff; padding: 40px;
+                      border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        h1 { font-size: 2rem; color: #2c3e50; border-bottom: 2px solid #eee; padding-bottom: 15px; text-align: center; }
+        h2 { font-size: 1.25rem; color: #2c3e50; margin-top: 32px; border-left: 4px solid #27ae60; padding-left: 12px; }
+        h3 { font-size: 1.05rem; color: #34495e; margin-top: 20px; }
+        a { color: #27ae60; }
+        .lang-switch { text-align: center; margin-bottom: 20px; }
+        .lang-switch a { margin: 0 8px; color: #27ae60; }
+        .btn-row { margin-top: 40px; text-align: center; border-top: 1px solid #eee; padding-top: 28px; }
+        .btn { display: inline-block; background: #2c3e50; color: #fff !important; padding: 12px 24px;
+                border-radius: 30px; text-decoration: none; margin: 6px; font-weight: 600; }
+        .legal-box { background: #f7f9fb; border: 1px solid #e3e8ee; border-radius: 10px; padding: 16px 20px; margin: 24px 0; }
+        .legal-box ul { margin: 8px 0 0; }
+        .legal-toc { margin: 24px 0; }
+        .legal-toc ol { columns: 2; column-gap: 32px; margin: 8px 0 0; padding-left: 1.6rem; }
+        .legal-table { overflow-x: auto; }
+        .legal-date,         .legal-note { color: #666; font-size: 0.92rem; }
+        @media (max-width: 600px) { .legal-toc ol { columns: 1; } }
+        .legal-table table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+        .legal-table th, .legal-table td { border: 1px solid #e5e5e5; padding: 9px 12px; text-align: left; vertical-align: top; font-size: 0.95rem; }
+        .legal-table th { background: #f7f7f7; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="lang-switch">
+        <a href="/terms">English</a> · <a href="/terms?lang=ko">한국어</a>
+    </div>
+    {% set _lang = request.args.get('lang') or active_lang or 'en' %}
+    {% if _lang == 'ko' %}
+    <h1>이용약관</h1>
+    {% include 'legal/terms_ko.html' %}
+    {% else %}
+    <h1>Terms of Use</h1>
+    {% include 'legal/terms_en.html' %}
+    {% endif %}
+    <div class="btn-row"><a class="btn" href="/">Back to Home</a></div>
+</div>
+{% include 'footer.html' %}
+</body>
+</html>

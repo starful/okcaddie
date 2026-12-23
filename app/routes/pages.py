@@ -78,6 +78,12 @@ def privacy():
     return render_template("privacy.html", active_lang=lang)
 
 
+@pages_bp.route("/terms")
+def terms():
+    lang = request.args.get("lang", "en")
+    return render_template("terms.html", active_lang=lang)
+
+
 @pages_bp.route("/contact")
 @pages_bp.route("/contact.html")
 def contact():
