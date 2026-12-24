@@ -22,7 +22,7 @@ Open http://localhost:8080. The map needs `GOOGLE_MAPS_JS_API_KEY`; other pages 
 ## Test
 
 ```bash
-python script/build_data.py && pytest -q
+python script/build_data.py && python -m pytest -q
 python script/validate_frontmatter.py
 python script/validate_hreflang.py
 ```
